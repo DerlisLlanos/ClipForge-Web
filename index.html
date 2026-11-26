@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClipForge AI - Convierte Videos Largos en Clips Virales</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white font-sans antialiased">
+
+  <!-- Navegación -->
+  <nav class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span class="bg-purple-600 text-white font-bold px-2.5 py-1 rounded-lg text-lg">CF</span>
+        <span class="font-bold text-xl tracking-tight">ClipForge <span class="text-purple-400">AI</span></span>
+      </div>
+      <div class="hidden md:flex gap-6 text-sm text-slate-300">
+        <a href="#como-funciona" class="hover:text-white">Cómo funciona</a>
+        <a href="#precios" class="hover:text-white">Precios</a>
+      </div>
+      <a href="#precios" class="bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+        Empezar Gratis
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero / Extractor -->
+  <section class="max-w-4xl mx-auto px-4 pt-16 pb-12 text-center">
+    <span class="inline-block bg-purple-950 border border-purple-700/50 text-purple-300 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+      IA para Creadores y Streamers
+    </span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+      1 video largo. <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">10 clips virales</span> listos para TikTok y Reels.
+    </h1>
+    <p class="text-slate-400 text-lg mb-8 max-w-2xl mx-auto">
+      Pega el enlace de tu stream de YouTube o Twitch. Nuestra IA detecta los momentos más intensos, los recorta en vertical y añade subtítulos dinámicos automáticamente.
+    </p>
+
+    <!-- Caja para pegar link -->
+    <div class="bg-slate-900 border border-slate-800 p-3 rounded-2xl max-w-2xl mx-auto shadow-2xl">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="videoUrl" type="text" placeholder="Pega aquí el enlace de YouTube o Twitch..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-purple-500">
+        <button onclick="simularClips()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 font-bold px-6 py-3 rounded-xl text-sm transition cursor-pointer">
+          Generar Clips Virales
+        </button>
+      </div>
+      <div class="mt-2 text-left px-1">
+        <button onclick="usarEjemplo()" class="text-xs text-purple-400 hover:underline cursor-pointer">
+          Probar con un enlace de ejemplo
+        </button>
+      </div>
+    </div>
+
+    <!-- Resultados simulados -->
+    <div id="resultados" class="hidden mt-12 text-left">
+      <h3 class="text-lg font-bold mb-4 text-slate-200">Clips detectados por la IA (3 mejores momentos):</h3>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-bold bg-green-500/20 text-green-400 px-2 py-0.5 rounded">98/100 Viral Score</span>
+            <span class="text-xs text-slate-400">00:45s</span>
+          </div>
+          <div class="aspect-[9/16] bg-slate-800 rounded-lg mb-3 flex items-center justify-center text-slate-500 text-xs p-4 text-center">
+            Vista previa vertical 9:16 + Subtítulos dinámicos
+          </div>
+          <p class="font-semibold text-sm mb-3">"El secreto que nadie cuenta sobre empezar desde cero"</p>
+          <button onclick="alert('Clip listo para descargar (Demo)')" class="w-full bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-2 rounded-lg">Descargar Clip</button>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-bold bg-green-500/20 text-green-400 px-2 py-0.5 rounded">94/100 Viral Score</span>
+            <span class="text-xs text-slate-400">00:38s</span>
+          </div>
+          <div class="aspect-[9/16] bg-slate-800 rounded-lg mb-3 flex items-center justify-center text-slate-500 text-xs p-4 text-center">
+            Vista previa vertical 9:16 + Subtítulos dinámicos
+          </div>
+          <p class="font-semibold text-sm mb-3">"La reacción más épica del directo de hoy"</p>
+          <button onclick="alert('Clip listo para descargar (Demo)')" class="w-full bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-2 rounded-lg">Descargar Clip</button>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-xs font-bold bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded">89/100 Viral Score</span>
+            <span class="text-xs text-slate-400">00:52s</span>
+          </div>
+          <div class="aspect-[9/16] bg-slate-800 rounded-lg mb-3 flex items-center justify-center text-slate-500 text-xs p-4 text-center">
+            Vista previa vertical 9:16 + Subtítulos dinámicos
+          </div>
+          <p class="font-semibold text-sm mb-3">"Por qué el 90% falla en su primer intento"</p>
+          <button onclick="alert('Clip listo para descargar (Demo)')" class="w-full bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-2 rounded-lg">Descargar Clip</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Precios -->
+  <section id="precios" class="max-w-5xl mx-auto px-4 py-16 border-t border-slate-900">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold mb-3">Planes simples para crecer rápido</h2>
+      <p class="text-slate-400 text-sm">Empieza gratis y escala cuando tus clips empiecen a generar vistas.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Plan Gratis -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 flex flex-col">
+        <h3 class="font-bold text-lg mb-1">Gratis</h3>
+        <p class="text-slate-400 text-xs mb-4">Para probar la herramienta</p>
+        <div class="text-3xl font-extrabold mb-6">$0 <span class="text-sm font-normal text-slate-400">/ siempre</span></div>
+        <ul class="text-sm text-slate-300 space-y-3 mb-8 flex-1">
+          <li>✓ 2 clips gratis al mes</li>
+          <li>✓ Calidad 720p</li>
+          <li>✓ Con marca de agua</li>
+        </ul>
+        <button class="w-full bg-slate-800 hover:bg-slate-700 py-2.5 rounded-xl text-sm font-semibold">Probar Gratis</button>
+      </div>
+
+      <!-- Plan Mensual -->
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 flex flex-col">
+        <h3 class="font-bold text-lg mb-1">Creador Mensual</h3>
+        <p class="text-slate-400 text-xs mb-4">Ideal para subir contenido diario</p>
+        <div class="text-3xl font-extrabold mb-6">$9.99 <span class="text-sm font-normal text-slate-400">/ mes</span></div>
+        <ul class="text-sm text-slate-300 space-y-3 mb-8 flex-1">
+          <li>✓ Hasta 30 clips al mes (8 hrs de video)</li>
+          <li>✓ Calidad Full HD 1080p</li>
+          <li>✓ Sin marca de agua</li>
+          <li>✓ Subtítulos dinámicos automáticos</li>
+        </ul>
+        <button onclick="alert('Aquí conectaremos tu pasarela de pago de $9.99/mes')" class="w-full bg-purple-600 hover:bg-purple-500 py-2.5 rounded-xl text-sm font-semibold">Suscribirme ($9.99/mes)</button>
+      </div>
+
+      <!-- Plan Anual -->
+      <div class="bg-gradient-to-b from-purple-950/60 to-slate-900 border-2 border-purple-500 rounded-2xl p-6 flex flex-col relative">
+        <span class="absolute -top-3 right-4 bg-purple-600 text-white text-xs font-bold px-3 py-0.5 rounded-full">Ahorra $20 al año</span>
+        <h3 class="font-bold text-lg mb-1">Creador Anual</h3>
+        <p class="text-slate-400 text-xs mb-4">Máximo ahorro y más capacidad</p>
+        <div class="text-3xl font-extrabold mb-6">$99.99 <span class="text-sm font-normal text-slate-400">/ año</span></div>
+        <ul class="text-sm text-slate-300 space-y-3 mb-8 flex-1">
+          <li>✓ Hasta 40 clips al mes.
