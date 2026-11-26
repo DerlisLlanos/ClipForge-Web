@@ -34,64 +34,32 @@
       1 video largo. <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">10 clips virales</span> listos para TikTok y Reels.
     </h1>
     <p class="text-slate-400 text-lg mb-8 max-w-2xl mx-auto">
-      Pega el enlace de tu stream de YouTube o Twitch. Nuestra IA detecta los momentos más intensos, los recorta en vertical y añade subtítulos dinámicos automáticamente.
+      Pega el enlace o transcripción de tu stream o video. Nuestra IA detecta los momentos más intensos y te da ganchos, rangos de tiempo y puntuación de viralidad.
     </p>
 
-    <!-- Caja para pegar link -->
+    <!-- Caja para pegar link o transcripción -->
     <div class="bg-slate-900 border border-slate-800 p-3 rounded-2xl max-w-2xl mx-auto shadow-2xl">
       <div class="flex flex-col sm:flex-row gap-2">
-        <input id="videoUrl" type="text" placeholder="Pega aquí el enlace de YouTube o Twitch..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-purple-500">
-        <button onclick="simularClips()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 font-bold px-6 py-3 rounded-xl text-sm transition cursor-pointer">
+        <input id="videoUrl" type="text" placeholder="Pega aquí el enlace o tema/transcripción del video..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-purple-500">
+        <button id="btnGenerar" onclick="generarClipsReales()" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 font-bold px-6 py-3 rounded-xl text-sm transition cursor-pointer">
           Generar Clips Virales
         </button>
       </div>
-      <div class="mt-2 text-left px-1">
+      <div class="mt-2 flex justify-between items-center px-1">
         <button onclick="usarEjemplo()" class="text-xs text-purple-400 hover:underline cursor-pointer">
-          Probar con un enlace de ejemplo
+          Probar con un ejemplo de stream
         </button>
+        <span id="estadoCarga" class="text-xs text-amber-400 hidden">Analizando con Gemini...</span>
       </div>
     </div>
 
-    <!-- Resultados simulados -->
+    <!-- Mensaje de error si algo falla -->
+    <div id="mensajeError" class="hidden mt-4 max-w-2xl mx-auto bg-red-950/60 border border-red-700/60 text-red-300 text-xs p-3 rounded-xl text-left"></div>
+
+    <!-- Resultados reales desde Gemini -->
     <div id="resultados" class="hidden mt-12 text-left">
-      <h3 class="text-lg font-bold mb-4 text-slate-200">Clips detectados por la IA (3 mejores momentos):</h3>
-      <div class="grid md:grid-cols-3 gap-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold bg-green-500/20 text-green-400 px-2 py-0.5 rounded">98/100 Viral Score</span>
-            <span class="text-xs text-slate-400">00:45s</span>
-          </div>
-          <div class="aspect-[9/16] bg-slate-800 rounded-lg mb-3 flex items-center justify-center text-slate-500 text-xs p-4 text-center">
-            Vista previa vertical 9:16 + Subtítulos dinámicos
-          </div>
-          <p class="font-semibold text-sm mb-3">"El secreto que nadie cuenta sobre empezar desde cero"</p>
-          <button onclick="alert('Clip listo para descargar (Demo)')" class="w-full bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-2 rounded-lg">Descargar Clip</button>
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold bg-green-500/20 text-green-400 px-2 py-0.5 rounded">94/100 Viral Score</span>
-            <span class="text-xs text-slate-400">00:38s</span>
-          </div>
-          <div class="aspect-[9/16] bg-slate-800 rounded-lg mb-3 flex items-center justify-center text-slate-500 text-xs p-4 text-center">
-            Vista previa vertical 9:16 + Subtítulos dinámicos
-          </div>
-          <p class="font-semibold text-sm mb-3">"La reacción más épica del directo de hoy"</p>
-          <button onclick="alert('Clip listo para descargar (Demo)')" class="w-full bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-2 rounded-lg">Descargar Clip</button>
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded">89/100 Viral Score</span>
-            <span class="text-xs text-slate-400">00:52s</span>
-          </div>
-          <div class="aspect-[9/16] bg-slate-800 rounded-lg mb-3 flex items-center justify-center text-slate-500 text-xs p-4 text-center">
-            Vista previa vertical 9:16 + Subtítulos dinámicos
-          </div>
-          <p class="font-semibold text-sm mb-3">"Por qué el 90% falla en su primer intento"</p>
-          <button onclick="alert('Clip listo para descargar (Demo)')" class="w-full bg-slate-800 hover:bg-slate-700 text-xs font-semibold py-2 rounded-lg">Descargar Clip</button>
-        </div>
-      </div>
+      <h3 class="text-lg font-bold mb-4 text-slate-200">Clips detectados por Gemini:</h3>
+      <div id="gridClips" class="grid md:grid-cols-3 gap-4"></div>
     </div>
   </section>
 
@@ -137,4 +105,87 @@
         <p class="text-slate-400 text-xs mb-4">Máximo ahorro y más capacidad</p>
         <div class="text-3xl font-extrabold mb-6">$99.99 <span class="text-sm font-normal text-slate-400">/ año</span></div>
         <ul class="text-sm text-slate-300 space-y-3 mb-8 flex-1">
-          <li>✓ Hasta 40 clips al mes.
+          <li>✓ Hasta 40 clips al mes (10 hrs de video)</li>
+          <li>✓ Calidad Full HD 1080p</li>
+          <li>✓ Sin marca de agua</li>
+          <li>✓ Prioridad de procesamiento IA</li>
+        </ul>
+        <button onclick="alert('Aquí conectaremos tu pasarela de pago de $99.99/año')" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-90 py-2.5 rounded-xl text-sm font-bold">Elegir Plan Anual ($99.99)</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function usarEjemplo() {
+      document.getElementById('videoUrl').value = 'Stream de 2 horas de finanzas personales y emprendimiento: hablamos de cómo ahorrar cuando ganas poco, el error de endeudarse en tarjeta de crédito y cómo invertir los primeros $100.';
+    }
+
+    async function generarClipsReales() {
+      const contenido = document.getElementById('videoUrl').value.trim();
+      const btn = document.getElementById('btnGenerar');
+      const estado = document.getElementById('estadoCarga');
+      const errorBox = document.getElementById('mensajeError');
+      const resultados = document.getElementById('resultados');
+      const grid = document.getElementById('gridClips');
+
+      errorBox.classList.add('hidden');
+      errorBox.textContent = '';
+
+      if (!contenido) {
+        errorBox.textContent = 'Por favor escribe o pega un enlace, tema o transcripción antes de generar clips.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Procesando...';
+      estado.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/extraer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contenido })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Error al conectar con la IA');
+        }
+
+        const clips = data.clips || [];
+        grid.innerHTML = '';
+
+        clips.forEach(clip => {
+          const card = document.createElement('div');
+          card.className = 'bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between';
+          card.innerHTML = `
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-bold bg-green-500/20 text-green-400 px-2 py-0.5 rounded">${clip.score || 92}/100 Viral Score</span>
+                <span class="text-xs text-slate-400">${clip.rango || clip.tiempo || '00:45s'}</span>
+              </div>
+              <p class="font-bold text-sm mb-2 text-white">"${clip.titulo}"</p>
+              <p class="text-xs text-slate-400 mb-4">${clip.razon || ''}</p>
+            </div>
+            <button onclick="alert('Clip listo: ${clip.titulo.replace(/'/g, '')}')" class="w-full bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-200 text-xs font-semibold py-2 rounded-lg transition cursor-pointer">
+              Usar este guion / clip
+            </button>
+          `;
+          grid.appendChild(card);
+        });
+
+        resultados.classList.remove('hidden');
+      } catch (err) {
+        errorBox.textContent = 'Hubo un problema: ' + err.message;
+        errorBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generar Clips Virales';
+        estado.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
